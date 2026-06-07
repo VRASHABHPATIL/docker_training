@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Management System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+.button-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.add-btn{
+    background:#28a745;
+}
+
+.add-btn:hover{
+    background:#218838;
+}
+
+.display-btn{
+    background:#007bff;
+}
+
+.display-btn:hover{
+    background:#0069d9;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.delete-btn:hover{
+    background:#c82333;
+}
+
+select{
+    width:100%;
+    margin-top:20px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    display:none;
+}
+
+.message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.success{
+    color:green;
+}
+
+.error{
+    color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>User Management System</h2>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter Username">
+
+    <div class="button-group">
+
+        <button class="add-btn"
+                onclick="addUser()">
+            Add User
+        </button>
+
+        <button class="display-btn"
+                onclick="loadUsers()">
+            Display Users
+        </button>
+
+        <button class="delete-btn"
+                onclick="deleteUser()">
+            Delete User
+        </button>
+
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <select id="userList" size="8"></select>
+
+</div>
+
+<script>
+
+const API = "http://localhost:5000";
+
+function showMessage(msg,type){
+
+    const message =
+        document.getElementById("message");
+
+    message.innerHTML = msg;
+    message.className =
+        "message " + type;
+
+    setTimeout(()=>{
+        message.innerHTML="";
+    },3000);
+}
+
+async function addUser(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    if(!username){
+        showMessage(
+            "Please enter username",
+            "error"
+        );
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch(`${API}/users`,{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                username
+            })
+        });
+
+        if(response.ok){
+
+            showMessage(
+                "User Added Successfully",
+                "success"
+            );
+
+            document.getElementById(
+                "username"
+            ).value="";
+        }
+
+    }catch(error){
+
+        showMessage(
+            "Backend not reachable",
+            "error"
+        );
+    }
+}
+
+async function loadUsers(){
+
+    try{
+
+        const response =
+            await fetch(`${API}/users`);
+
+        const users =
+            await response.json();
+
+        const list =
+            document.getElementById(
+                "userList"
+            );
+
+        list.innerHTML = "";
+
+        users.forEach(user=>{
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value = user.id;
+            option.text =
+                `${user.id} - ${user.username}`;
+
+            list.appendChild(option);
+        });
+
+        list.style.display="block";
+
+        showMessage(
+            `${users.length} users loaded`,
+            "success"
+        );
+
+    }catch(error){
+
+        showMessage(
+            "Failed to load users",
+            "error"
+        );
+    }
+}
+
+async function deleteUser(){
+
+    const list =
+        document.getElementById(
+            "userList"
+        );
+
+    const userId =
+        list.value;
+
+    if(!userId){
+
+        showMessage(
+            "Select a user first",
+            "error"
+        );
+
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch(
+                `${API}/users/${userId}`,
+            {
+                method:"DELETE"
+            });
+
+        if(response.ok){
+
+            showMessage(
+                "User Deleted",
+                "success"
+            );
+
+            loadUsers();
+        }
+
+    }catch(error){
+
+        showMessage(
+            "Delete failed",
+            "error"
+        );
+    }
+}
+
+</script>
+
+</body>
+</html>
