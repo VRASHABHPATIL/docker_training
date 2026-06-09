@@ -1,27 +1,39 @@
-# Docker Mastery Home
+# Docker Mastery
 
-## Overview
-This chapter explains Docker Mastery Home.
+Welcome to the Docker Mastery learning roadmap. This documentation is designed to help you learn Docker from beginner to advanced level through structured topics, hands-on examples, interview questions, and real-world projects.
 
-## Key Concepts
-- Definition
-- Architecture
-- Use Cases
-- Advantages
-- Best Practices
+Docker is a containerization platform that enables developers to package applications and their dependencies into lightweight, portable containers. It helps ensure consistency across development, testing, and production environments while improving deployment speed and scalability.
 
-## Examples
+By following this roadmap, you will learn:
 
-```bash
-docker --help
-```
+- Docker Fundamentals
+- Docker Installation and Setup
+- Docker Images and Containers
+- Docker Networking
+- Docker Volumes and Storage
+- Docker Compose
+- Docker Security
+- Docker Best Practices
+- Real-World Docker Projects
+- Interview Preparation
 
-## Interview Questions
+Use the navigation menu on the left to explore each topic step by step and build a strong foundation in Docker and containerization.# Docker Mastery
 
-### What is Docker Mastery Home?
+Welcome to the Docker Mastery learning roadmap. This documentation is designed to help you learn Docker from beginner to advanced level through structured topics, hands-on examples, interview questions, and real-world projects.
 
-Explain the concept in your own words and add notes while learning.
+Docker is a containerization platform that enables developers to package applications and their dependencies into lightweight, portable containers. It helps ensure consistency across development, testing, and production environments while improving deployment speed and scalability.
 
-## Learning Notes
+By following this roadmap, you will learn:
 
-Add your own notes here.
+- Docker Fundamentals
+- Docker Installation and Setup
+- Docker Images and Containers
+- Docker Networking
+- Docker Volumes and Storage
+- Docker Compose
+- Docker Security
+- Docker Best Practices
+- Real-World Docker Projects
+- Interview Preparation
+
+Use the navigation menu on the left to explore each topic step by step and build a strong foundation in Docker and containerization.
